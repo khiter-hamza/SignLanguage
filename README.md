@@ -1,77 +1,68 @@
 🖐️ Sign Language MNIST Classifier (From Scratch)
 
 This repository implements a Convolutional Neural Network (CNN) to classify hand gestures from the Sign Language MNIST dataset.
-The project focuses on building the entire data pipeline from scratch, including dataset parsing, label engineering, and augmentation, while using PyTorch Lightning for a modern and reproducible training workflow.
+The project focuses on explicit data handling and preprocessing, avoiding high-level dataset abstractions to demonstrate a strong understanding of the complete deep learning workflow.
 
-🚀 Project Highlights
-🔧 Built From Scratch
+🎯 Overview
 
-Unlike approaches that rely on torchvision.datasets, this project explicitly implements:
+The Sign Language MNIST dataset is distributed in raw CSV format and contains non-sequential class labels due to missing motion-based gestures.
+This project addresses those constraints by building a custom data pipeline and training a CNN using PyTorch Lightning for clarity, scalability, and reproducibility.
 
-Custom Dataset Core
-A manual SignLanguageMNISTDataset class that:
+🚀 Key Features
 
-Reads raw CSV files
+🧩 Custom Dataset Implementation
+Manually parses CSV files, reshapes flattened pixel vectors into 28×28 grayscale images, and converts them into tensors.
 
-Converts 1D pixel arrays into 28 × 28 grayscale images
+🔢 Label Engineering
+Automatically remaps labels from 0–24 to 0–23, accounting for the absence of the J and Z gestures.
 
-Handles label inconsistencies in the dataset
+🎨 Manual Preprocessing & Augmentation
 
-Label Engineering
-Automatic remapping of labels from 0–24 → 0–23, accounting for the absence of ‘J’ and ‘Z’ gestures (which require motion and are excluded from the dataset).
+Grayscale normalization to the [-1, 1] range
 
-Custom Augmentation Pipeline
-Manually configured preprocessing and augmentation:
+Random image rotation (±10°) applied to training data
 
-Pixel normalization to the [-1, 1] range
+⚡ Modern Training Workflow
+Uses PyTorch Lightning to cleanly separate model definition, data handling, and training logic.
 
-Random image rotations (±10°) to improve generalization
+🛠️ Pipeline Summary
 
-Modern Training Workflow
-Uses PyTorch Lightning to provide:
+📥 Data Acquisition
+Dataset is downloaded using kagglehub.
 
-Clean separation of model, data, and training logic
+🔄 Preprocessing
 
-Scalable and reproducible experimentation
+CSV parsing
 
-Simplified training and evaluation loops
+Reshaping 784 → 28×28
 
-🛠️ Architecture Overview
+Normalization
 
-The project follows a standard deep learning workflow for image classification:
+Data augmentation (training only)
 
-1. Data Ingestion
+📦 Data Loading
 
-Downloads the Sign Language MNIST dataset using kagglehub
+Training batch size: 64
 
-2. Preprocessing
+Test batch size: 1000
 
-Reads pixel values from CSV files
-
-Reshapes data into 28 × 28 images
-
-Normalizes grayscale values to [-1, 1]
-
-Applies random rotations (10°) to training data
-
-3. Data Loading
-
-Custom DataLoader configuration
-
-Batch size: 64 (training)
-
-Batch size: 1000 (testing)
-
-4. Model Training
+🧠 Model Training
 
 CNN implemented in PyTorch
 
-Training and evaluation managed by PyTorch Lightning
+Training and evaluation managed via PyTorch Lightning
 
-📦 Installation & Setup
-Prerequisites
+📊 Dataset Information
+Feature	Description
+Image Size	28 × 28 (Grayscale)
+Training Samples	27,455
+Test Samples	7,172
+Classes	24 (A–Y, excluding J and Z)
+Data Format	CSV
+📦 Installation
+Requirements
 
-Python 3.8+
+Python ≥ 3.8
 
 PyTorch
 
@@ -83,48 +74,36 @@ NumPy
 
 Kagglehub
 
-Clone the Repository
+Setup
 git clone https://github.com/your-username/sign-language-from-scratch.git
 cd sign-language-from-scratch
-
-Install Dependencies
 pip install torch torchvision lightning pandas matplotlib kagglehub
 
-Run the Project
+▶️ Usage
 
-Open the provided .ipynb notebook in Jupyter Notebook or VS Code.
-The notebook will:
+Launch Jupyter Notebook and run the provided .ipynb file:
 
-Download the dataset
+jupyter notebook
 
-Preprocess the data
 
-Train and evaluate the CNN model
+The notebook performs:
 
-📊 Dataset Information
+Dataset download
 
-Training samples: 27,455
+Preprocessing and augmentation
 
-Test samples: 7,172
+Model training
 
-Image size: 28 × 28 grayscale
+Evaluation
 
-Classes: 24 (A–Y, excluding J and Z)
-
-Format: CSV (pixel-wise)
-
-Feature	Description
-Input Shape	28 × 28 (Grayscale)
-Classes	24 (Remapped 0–23)
-Data Format	CSV
-🎯 Project Goal
+🎓 Purpose
 
 This project is intended to demonstrate:
 
-A deep understanding of data preprocessing
+A solid understanding of computer vision fundamentals
 
 Manual handling of non-standard datasets
 
-Clean and scalable deep learning project structure
+Clean and scalable deep learning code design
 
-Practical application of CNNs for image classification
+Practical CNN implementation for image classification
